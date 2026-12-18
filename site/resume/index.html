@@ -103,6 +103,11 @@ section{padding:110px 0 0}
 .node{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.3}
 .node b{display:block;font-weight:600;font-size:.92rem}
 .node span{color:var(--muted);font-size:.8rem}
+.node.wi{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center}
+.node.wi .ic{grid-row:1/3;grid-column:1;width:40px;height:40px;border-radius:9px;display:block}
+.node.wi .ic.brand{background:#fff;padding:6px}
+.node.wi b,.node.wi span{grid-column:2}
+.node.wi b:only-of-type{grid-row:1/3;align-self:center}
 .node.hl{border-color:var(--c)}
 .node.hl b{color:var(--c)}
 .stack{display:flex;flex-direction:column;gap:8px}
@@ -213,7 +218,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
     <li><a href="#ai">AI</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="https://github.com/Yatharth121">GitHub</a></li>
   </ul>
 </nav>
 
@@ -269,17 +273,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
     </div>
     <div class="diagram" role="img" aria-label="Diagram: a product team opens a pull request, GitHub Actions builds and deploys it, and shared Terraform modules provide ECS Fargate services behind a private load balancer with Okta sign-in, with images in a shared registry.">
       <div class="flow">
-        <div class="node"><b>Team pull request</b><span>reviewed by CloudOps</span></div>
+        <div class="node wi"><img class="ic brand" src="/assets/icons/github.svg" alt="" width="40" height="40"><b>Team pull request</b><span>reviewed by CloudOps</span></div>
         <div class="arrow"></div>
-        <div class="node"><b>GitHub Actions</b><span>build, push, deploy</span></div>
+        <div class="node wi"><img class="ic brand" src="/assets/icons/ghactions.svg" alt="" width="40" height="40"><b>GitHub Actions</b><span>build, push, deploy</span></div>
       </div>
       <div class="vlink"></div>
       <div class="box">
         <div class="label">Shared Terraform modules</div>
         <div class="trio">
-          <div class="node hl"><b>ECS Fargate</b><span>14 apps</span></div>
-          <div class="node"><b>Private ALB</b><span>Okta sign-in</span></div>
-          <div class="node"><b>ECR</b><span>shared images</span></div>
+          <div class="node wi hl"><img class="ic aws" src="/assets/icons/fargate.svg" alt="" width="40" height="40"><b>ECS Fargate</b><span>14 apps</span></div>
+          <div class="node wi"><img class="ic aws" src="/assets/icons/alb.svg" alt="" width="40" height="40"><b>Private ALB</b><span>Okta sign-in</span></div>
+          <div class="node wi"><img class="ic aws" src="/assets/icons/ecr.svg" alt="" width="40" height="40"><b>ECR</b><span>shared images</span></div>
         </div>
       </div>
     </div>
@@ -291,27 +295,26 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <div class="metric" style="color:var(--cost)">$60K → $400K<small>annual infrastructure savings</small></div>
       <h3>A cost scheduler for the whole organization</h3>
       <p>Non-production EC2, ECS and RDS ran around the clock. I took a scheduler that covered 8 accounts, rebuilt it as a Terraform module and rolled it out with GitHub Actions to 50+ accounts. Teams opt resources in with a tag.</p>
-      <p class="muted">I've rebuilt the pattern from scratch as an open-source module: <a href="https://github.com/Yatharth121/terraform-aws-resource-scheduler">terraform-aws-resource-scheduler</a>.</p>
       <ul class="chips"><li>Terraform</li><li>Lambda</li><li>EventBridge</li><li>GitHub Actions</li><li>EC2</li><li>ECS</li><li>RDS</li></ul>
     </div>
     <div class="diagram" role="img" aria-label="Diagram: GitHub Actions deploys the Terraform module to 50+ accounts; in each account a schedule triggers a Lambda that starts and stops tagged EC2, ECS and RDS resources.">
       <div class="flow">
-        <div class="node"><b>GitHub Actions</b><span>rollout per account</span></div>
+        <div class="node wi"><img class="ic brand" src="/assets/icons/ghactions.svg" alt="" width="40" height="40"><b>GitHub Actions</b><span>rollout per account</span></div>
         <div class="arrow"></div>
-        <div class="node"><b>Terraform module</b><span>one version, everywhere</span></div>
+        <div class="node wi"><img class="ic brand" src="/assets/icons/terraform.svg" alt="" width="40" height="40"><b>Terraform module</b><span>one version, everywhere</span></div>
       </div>
       <div class="vlink"></div>
       <div class="box">
         <div class="label">In each of 50+ accounts</div>
         <div class="flow">
-          <div class="node"><b>Schedule</b><span>weekday hours</span></div>
+          <div class="node wi"><img class="ic aws" src="/assets/icons/eventbridge.svg" alt="" width="40" height="40"><b>Schedule</b><span>weekday hours</span></div>
           <div class="arrow"></div>
-          <div class="node hl"><b>Lambda</b><span>start / stop</span></div>
+          <div class="node wi hl"><img class="ic aws" src="/assets/icons/lambda.svg" alt="" width="40" height="40"><b>Lambda</b><span>start / stop</span></div>
           <div class="arrow"></div>
           <div class="stack" style="flex:1">
-            <div class="node"><b>EC2</b></div>
-            <div class="node"><b>ECS services</b></div>
-            <div class="node"><b>RDS</b></div>
+            <div class="node wi"><img class="ic aws" src="/assets/icons/ec2.svg" alt="" width="40" height="40"><b>EC2</b></div>
+            <div class="node wi"><img class="ic aws" src="/assets/icons/ecs.svg" alt="" width="40" height="40"><b>ECS services</b></div>
+            <div class="node wi"><img class="ic aws" src="/assets/icons/rds.svg" alt="" width="40" height="40"><b>RDS</b></div>
           </div>
         </div>
       </div>
@@ -330,14 +333,14 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <div class="box">
         <div class="label">Per environment</div>
         <div class="trio">
-          <div class="node hl"><b>Service A</b><span>ECS, own SG</span></div>
-          <div class="node hl"><b>Service B</b><span>ECS, own SG</span></div>
-          <div class="node hl"><b>Service C</b><span>ECS, own SG</span></div>
+          <div class="node wi hl"><img class="ic aws" src="/assets/icons/ecs.svg" alt="" width="40" height="40"><b>Service A</b><span>ECS, own SG</span></div>
+          <div class="node wi hl"><img class="ic aws" src="/assets/icons/ecs.svg" alt="" width="40" height="40"><b>Service B</b><span>ECS, own SG</span></div>
+          <div class="node wi hl"><img class="ic aws" src="/assets/icons/ecs.svg" alt="" width="40" height="40"><b>Service C</b><span>ECS, own SG</span></div>
         </div>
         <div class="vlink"></div>
         <div class="duo">
-          <div class="node"><b>RDS PostgreSQL</b><span>shared backend</span></div>
-          <div class="node"><b>EFS</b><span>shared storage</span></div>
+          <div class="node wi"><img class="ic aws" src="/assets/icons/rds.svg" alt="" width="40" height="40"><b>RDS PostgreSQL</b><span>shared backend</span></div>
+          <div class="node wi"><img class="ic aws" src="/assets/icons/efs.svg" alt="" width="40" height="40"><b>EFS</b><span>shared storage</span></div>
         </div>
       </div>
       <p class="cap">Security groups only allow the paths each service needs.</p>
@@ -354,17 +357,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
     </div>
     <div class="diagram" role="img" aria-label="Diagram: a file lands in S3, triggers a scan through Trend Micro Vision One using credentials from Secrets Manager, and the result is published to SNS.">
       <div class="flow">
-        <div class="node"><b>S3 upload</b><span>new object</span></div>
+        <div class="node wi"><img class="ic aws" src="/assets/icons/s3.svg" alt="" width="40" height="40"><b>S3 upload</b><span>new object</span></div>
         <div class="arrow"></div>
-        <div class="node hl"><b>Vision One scan</b><span>Lambda + WebSocket</span></div>
+        <div class="node wi hl"><img class="ic brand" src="/assets/icons/trendmicro.svg" alt="" width="40" height="40"><b>Vision One scan</b><span>Lambda + WebSocket</span></div>
         <div class="arrow"></div>
-        <div class="node"><b>SNS</b><span>scan result</span></div>
+        <div class="node wi"><img class="ic aws" src="/assets/icons/sns.svg" alt="" width="40" height="40"><b>SNS</b><span>scan result</span></div>
       </div>
       <div class="vlink"></div>
       <div class="flow">
-        <div class="node"><b>Secrets Manager</b><span>scanner credentials</span></div>
+        <div class="node wi"><img class="ic aws" src="/assets/icons/secrets.svg" alt="" width="40" height="40"><b>Secrets Manager</b><span>scanner credentials</span></div>
         <div class="arrow"></div>
-        <div class="node"><b>CloudFormation</b><span>same stack in 20+ envs</span></div>
+        <div class="node wi"><img class="ic aws" src="/assets/icons/cfn.svg" alt="" width="40" height="40"><b>CloudFormation</b><span>same stack in 20+ envs</span></div>
       </div>
     </div>
   </article>
@@ -386,9 +389,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <div class="legend"><span>Keeps the service up if Spot is reclaimed</span><span>About 40% cheaper overall</span></div>
       <div class="vlink" style="margin-top:14px"></div>
       <div class="flow">
-        <div class="node"><b>Memory alarm</b><span>CloudWatch</span></div>
+        <div class="node wi"><img class="ic aws" src="/assets/icons/cloudwatch.svg" alt="" width="40" height="40"><b>Memory alarm</b><span>CloudWatch</span></div>
         <div class="arrow"></div>
-        <div class="node hl"><b>Service auto scaling</b><span>adds or removes tasks</span></div>
+        <div class="node wi hl"><img class="ic aws" src="/assets/icons/ecs.svg" alt="" width="40" height="40"><b>Service auto scaling</b><span>adds or removes tasks</span></div>
       </div>
     </div>
   </article>
@@ -420,7 +423,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   </div>
   <div class="diagram pipe" role="img" aria-label="Pipeline: pull request, then lint and format checks, then terraform plan posted for review, then approval, then terraform apply, then a tagged release. A scheduled drift check posts to Slack.">
     <div class="flow">
-      <div class="node"><b>Pull request</b><span>module change</span></div>
+      <div class="node wi"><img class="ic brand" src="/assets/icons/github.svg" alt="" width="40" height="40"><b>Pull request</b><span>module change</span></div>
       <div class="arrow"></div>
       <div class="node"><b><i class="check"></i>Lint</b><span>fmt, validate, tflint</span></div>
       <div class="arrow"></div>
@@ -456,15 +459,15 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <div class="flow">
         <div class="node"><b>Engineer</b><span>runs starter script</span></div>
         <div class="arrow"></div>
-        <div class="node hl" style="--c:var(--iac)"><b>Configured agent</b><span>repo rules + prompts</span></div>
+        <div class="node wi hl" style="--c:var(--iac)"><img class="ic brand" src="/assets/icons/claude.svg" alt="" width="40" height="40"><b>Configured agent</b><span>repo rules + prompts</span></div>
       </div>
       <div class="vlink"></div>
       <div class="box">
         <div class="label">Model Context Protocol</div>
         <div class="trio">
-          <div class="node"><b>AWS</b><span>import, troubleshoot</span></div>
-          <div class="node"><b>GitHub</b><span>PR analysis</span></div>
-          <div class="node"><b>Atlassian</b><span>Jira tickets</span></div>
+          <div class="node wi"><img class="ic aws" src="/assets/icons/orgs.svg" alt="" width="40" height="40"><b>AWS</b><span>import, troubleshoot</span></div>
+          <div class="node wi"><img class="ic brand" src="/assets/icons/github.svg" alt="" width="40" height="40"><b>GitHub</b><span>PR analysis</span></div>
+          <div class="node wi"><img class="ic brand" src="/assets/icons/jira.svg" alt="" width="40" height="40"><b>Atlassian</b><span>Jira tickets</span></div>
         </div>
       </div>
     </div>
@@ -584,11 +587,10 @@ remote    WireGuard                       <span class="ok">up</span>
   <h2>Hiring for senior cloud, platform or SRE roles?</h2>
   <p>I'm open to senior positions in Toronto, the GTA or remote in Canada. Email is the fastest way to reach me.</p>
   <p><a class="email" href="mailto:choudhary.yatharth@gmail.com">choudhary.yatharth@gmail.com</a></p>
-  <p>Code: <a href="https://github.com/Yatharth121">github.com/Yatharth121</a></p>
 </section>
 </div>
 
-<footer><div class="wrap">© 2026 Yatharth Choudhary. Static site deployed to GitHub Pages with GitHub Actions. <a href="https://github.com/Yatharth121/yatty.ca">Source</a>.</div></footer>
+<footer><div class="wrap">© 2026 Yatharth Choudhary. Static site deployed to GitHub Pages with GitHub Actions.</div></footer>
 
 <script>
 (function(){
