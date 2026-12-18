@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yatharth Choudhary — Cloud &amp; Platform Engineer</title>
 <link rel="canonical" href="https://yatty.ca/resume/">
-<meta name="description" content="Cloud and platform engineer running 65+ AWS accounts on Terraform: $400K a year in savings, org-wide IAM Identity Center, malware scanning, ECS platforms, GitHub Actions pipelines and AI-assisted infrastructure work.">
+<meta name="description" content="Cloud and platform engineer running 65+ AWS accounts on Terraform: $400K a year in savings, org-wide IAM Identity Center, malware scanning, self-service ECS platforms for product teams, GitHub Actions pipelines and AI-assisted infrastructure work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -259,6 +259,32 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
     <p>Since May 2024 I've been the engineer teams come to for new AWS platforms, cost problems, access and anything that needs to be in Terraform but isn't yet.</p>
   </div>
 
+  <!-- 0 platform -->
+  <article class="case" style="--c:var(--iac)">
+    <div class="case-text">
+      <div class="metric" style="color:var(--iac)">14 apps<small>shipped by teams that were new to AWS</small></div>
+      <h3>A self-service AWS platform for product teams</h3>
+      <p>Two product teams came to me with no AWS experience. I built the foundations they run on: shared Terraform modules, deployment pipelines, a private load balancer with Okta sign-in and guardrails on access. Workshops and a clear deployment guide did the rest. They now ship containerized apps and open their own infrastructure pull requests, and I review them.</p>
+      <ul class="chips"><li>Amazon ECS</li><li>Fargate</li><li>ALB</li><li>Okta OIDC</li><li>ECR</li><li>Terraform</li><li>GitHub Actions</li></ul>
+    </div>
+    <div class="diagram" role="img" aria-label="Diagram: a product team opens a pull request, GitHub Actions builds and deploys it, and shared Terraform modules provide ECS Fargate services behind a private load balancer with Okta sign-in, with images in a shared registry.">
+      <div class="flow">
+        <div class="node"><b>Team pull request</b><span>reviewed by CloudOps</span></div>
+        <div class="arrow"></div>
+        <div class="node"><b>GitHub Actions</b><span>build, push, deploy</span></div>
+      </div>
+      <div class="vlink"></div>
+      <div class="box">
+        <div class="label">Shared Terraform modules</div>
+        <div class="trio">
+          <div class="node hl"><b>ECS Fargate</b><span>14 apps</span></div>
+          <div class="node"><b>Private ALB</b><span>Okta sign-in</span></div>
+          <div class="node"><b>ECR</b><span>shared images</span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
   <!-- 1 scheduler -->
   <article class="case" style="--c:var(--cost)">
     <div class="case-text">
@@ -323,7 +349,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
     <div class="case-text">
       <div class="metric" style="color:var(--sec)">20+ environments<small>with automated malware scanning</small></div>
       <h3>Automated malware scanning for S3 storage</h3>
-      <p>I rolled out Trend Micro Vision One File Security Storage across more than 20 AWS environments. Every new object is scanned and results go out over SNS. CloudFormation, Lambda and Secrets Manager wire it together, with WebSocket components for scanner communication.</p>
+      <p>I rolled out Trend Micro Vision One File Security Storage across more than 20 AWS environments. Every new object is scanned and results go out over SNS. CloudFormation, Lambda and Secrets Manager wire it together, with WebSocket components for scanner communication. The product moves scanned files without keeping their original paths, so I wrote a Lambda that promotes each clean object back to its original S3 path and prefix.</p>
       <ul class="chips"><li>Trend Micro Vision One</li><li>CloudFormation</li><li>Lambda</li><li>SNS</li><li>Secrets Manager</li><li>S3</li></ul>
     </div>
     <div class="diagram" role="img" aria-label="Diagram: a file lands in S3, triggers a scan through Trend Micro Vision One using credentials from Secrets Manager, and the result is published to SNS.">
@@ -346,18 +372,18 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   <!-- 4 fargate spot -->
   <article class="case" style="--c:var(--id)">
     <div class="case-text">
-      <div class="metric" style="color:var(--id)">Up to 70%<small>lower compute cost</small></div>
-      <h3>Tableau Bridge on Fargate Spot</h3>
-      <p>I built an ECS module that runs most Tableau Bridge capacity on Fargate Spot, with an On-Demand base to keep it available. It scales on memory, and I built custom Docker images to make PostgreSQL connections work.</p>
-      <ul class="chips"><li>Fargate Spot</li><li>ECS auto scaling</li><li>Docker</li><li>Terraform</li></ul>
+      <div class="metric" style="color:var(--id)">About 40%<small>lower cost, no single point of failure</small></div>
+      <h3>Tableau Bridge: from one big EC2 host to Fargate Spot</h3>
+      <p>Tableau Bridge ran on a single large EC2 instance. I moved it to ECS across seven environments with a Terraform module. Most capacity runs on Fargate Spot with an On-Demand base, it scales on memory, and no one host can take it down. Lambda and EventBridge alerts catch failing tasks and disconnected bridge clients, and custom Docker images make the PostgreSQL connections work.</p>
+      <ul class="chips"><li>Fargate Spot</li><li>ECS auto scaling</li><li>EventBridge</li><li>Lambda</li><li>Docker</li><li>Terraform</li></ul>
     </div>
-    <div class="diagram" role="img" aria-label="Diagram: capacity split between a small On-Demand base and mostly Fargate Spot, scaling on memory.">
+    <div class="diagram" role="img" aria-label="Diagram: capacity split between a small On-Demand base and mostly Fargate Spot, scaling on memory, with alerts for failing tasks.">
       <b>Capacity provider strategy</b>
       <div class="bar">
         <div style="flex:1;background:var(--sky)">On-Demand base</div>
         <div style="flex:3;background:var(--id)">Fargate Spot</div>
       </div>
-      <div class="legend"><span>Keeps the service up if Spot is reclaimed</span><span>Up to 70% cheaper</span></div>
+      <div class="legend"><span>Keeps the service up if Spot is reclaimed</span><span>About 40% cheaper overall</span></div>
       <div class="vlink" style="margin-top:14px"></div>
       <div class="flow">
         <div class="node"><b>Memory alarm</b><span>CloudWatch</span></div>
@@ -376,6 +402,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   </div>
   <div class="cols">
     <div class="item" style="--c:var(--id)"><h3>Org-wide access with IAM Identity Center</h3><p>I designed the permission sets that give engineering, QA and operations role-based access across 65+ accounts.</p></div>
+    <div class="item" style="--c:var(--sec)"><h3>Private access for an internal API</h3><p>I redesigned how an internal API is reached, using API Gateway, private DNS and WAF, so traffic stays off the public internet from end to end.</p></div>
+    <div class="item" style="--c:var(--id)"><h3>A test identity provider for SSO</h3><p>I built a test identity provider so the team can reproduce customer SSO problems safely instead of poking at production.</p></div>
     <div class="item" style="--c:var(--id)"><h3>Enterprise SSO, rescued</h3><p>After a key departure I took over client SSO integrations and fixed AD FS and SAML problems for Amazon, Boston Scientific and Cardinal Health. The Amazon fix unblocked a $140K renewal.</p></div>
     <div class="item" style="--c:var(--iac)"><h3>Hundreds of resources imported</h3><p>I wrote Python automation to import legacy AWS resources from 30+ accounts into Terraform state, and recovered a lost Azure state file.</p></div>
     <div class="item" style="--c:var(--iac)"><h3>Network baselines for new accounts</h3><p>New accounts get VPCs, subnets, NAT gateways, route tables and security groups from Terraform, ready for production on day one.</p></div>
@@ -415,11 +443,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <section id="ai">
   <div class="sec-intro">
     <h2>AI agents that know our infrastructure</h2>
-    <p>I'm building Assent's CloudOps AI framework so engineers start every infrastructure repo with an agent that already knows how that repo works.</p>
+    <p>I built, and still maintain, Assent's CloudOps AI framework so engineers start every infrastructure repo with an agent that already knows how that repo works.</p>
   </div>
   <div class="lab">
     <div class="cols" style="grid-template-columns:1fr">
-      <div class="item" style="--c:var(--iac)"><h3>One script, a configured agent</h3><p>The framework defines agents, instruction prompts and per-repository settings. A starter script sets up an agentic coding environment that follows each repo's structure and rules.</p></div>
+      <div class="item" style="--c:var(--iac)"><h3>One script, a configured agent</h3><p>The framework defines agents, instruction prompts and per-repository settings. A starter script sets up an agentic coding environment that follows each repo's structure and rules, and it works with both GitHub Copilot and Codex.</p></div>
+      <div class="item" style="--c:var(--iac)"><h3>Instructions that stay current</h3><p>A GitHub agentic workflow updates the framework's instructions and agent files automatically as our infrastructure code and standards change, so nobody has to remember to.</p></div>
       <div class="item" style="--c:var(--iac)"><h3>Connected to real systems through MCP</h3><p>MCP connections to AWS, GitHub and Atlassian let agents import resources with context, resolve Jira tickets, review pull requests and troubleshoot AWS.</p></div>
       <div class="item" style="--c:var(--iac)"><h3>Design separate from execution</h3><p>I use Claude Opus for architecture decisions and Sonnet for implementation, and use GitHub Copilot agent mode and CLI daily for module work and reviews.</p></div>
     </div>
@@ -454,6 +483,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
       <div>
         <h3>Cloud Operations Specialist <span>Assent</span></h3>
         <ul>
+          <li>DevOps partner for two product teams new to AWS: built the platform, pipelines and guardrails so they ship 14 containerized apps and submit their own infrastructure changes.</li>
+          <li>Designed private API access with API Gateway, private DNS and WAF.</li>
           <li>Everything above, plus mentoring new engineers on Terraform, Ansible, GitHub Actions and SSO.</li>
         </ul>
       </div>
@@ -517,14 +548,14 @@ remote    WireGuard                       <span class="ok">up</span>
 <section id="toolkit">
   <h2 style="margin-bottom:40px">Toolkit</h2>
   <div class="tools">
-    <div><h3>AWS</h3><p>Organizations, Control Tower, IAM Identity Center, EC2, ECS, RDS, Lambda, S3, VPC, CloudWatch, SNS, Secrets Manager. Some Azure.</p></div>
+    <div><h3>AWS</h3><p>Organizations, Control Tower, IAM Identity Center, EC2, ECS, ECR, RDS, Lambda, S3, VPC, API Gateway, ALB, Route 53, EventBridge, WAF, KMS, CloudWatch, SNS, Secrets Manager. Some Azure.</p></div>
     <div><h3>Infrastructure as code</h3><p>Terraform, CloudFormation, AWS CDK, Ansible.</p></div>
     <div><h3>CI/CD</h3><p>GitHub Actions, Jenkins, CodePipeline, CodeBuild.</p></div>
     <div><h3>Containers</h3><p>Docker, ECS on Fargate and EC2, Kubernetes (CKA in progress).</p></div>
     <div><h3>Observability and security</h3><p>CloudWatch, Elasticsearch, Kibana, New Relic, PagerDuty, Wiz, Trend Micro.</p></div>
-    <div><h3>Identity</h3><p>SAML, SSO, AD FS, Okta, IAM Identity Center.</p></div>
+    <div><h3>Identity</h3><p>SAML, SSO, AD FS, Okta (OIDC), IAM Identity Center.</p></div>
     <div><h3>Code</h3><p>Python, Bash, PowerShell, TypeScript, Node.js.</p></div>
-    <div><h3>AI engineering</h3><p>Copilot agent mode and CLI, MCP servers, Claude.</p></div>
+    <div><h3>AI engineering</h3><p>Copilot agent mode and CLI, Codex, Claude, MCP servers, GitHub agentic workflows.</p></div>
     <div><h3>Networking</h3><p>VPC design, SD-WAN, VLANs, firewalls, DNS, TLS, WireGuard.</p></div>
   </div>
 </section>
